@@ -10,6 +10,7 @@ export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
+        client_code: '',
         password: '',
         password_confirmation: '',
     });
@@ -28,11 +29,11 @@ export default function Register() {
 
     return (
         <GuestLayout>
-            <Head title="Register" />
+            <Head title="نوی راجسټر" />
 
             <form onSubmit={submit}>
                 <div>
-                    <InputLabel htmlFor="name" value="Name" />
+                    <InputLabel htmlFor="name" value="نوم" />
 
                     <TextInput
                         id="name"
@@ -49,7 +50,7 @@ export default function Register() {
                 </div>
 
                 <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel htmlFor="email" value="ایمیل ادرس" />
 
                     <TextInput
                         id="email"
@@ -57,7 +58,7 @@ export default function Register() {
                         name="email"
                         value={data.email}
                         className="mt-1 block w-full"
-                        autoComplete="username"
+                        autoComplete="email"
                         onChange={(e) => setData('email', e.target.value)}
                         required
                     />
@@ -66,7 +67,24 @@ export default function Register() {
                 </div>
 
                 <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
+                    <InputLabel htmlFor="client_code" value="د VMS اکاونټ کوډ" />
+
+                    <TextInput
+                        id="client_code"
+                        type="text"
+                        name="client_code"
+                        value={data.client_code}
+                        className="mt-1 block w-full"
+                        autoComplete="new-client_code"
+                        onChange={(e) => setData('client_code', e.target.value)}
+                        required
+                    />
+
+                    <InputError message={errors.client_code} className="mt-2" />
+                </div>
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="password" value="پاسورډ" />
 
                     <TextInput
                         id="password"
@@ -83,7 +101,7 @@ export default function Register() {
                 </div>
 
                 <div className="mt-4">
-                    <InputLabel htmlFor="password_confirmation" value="Confirm Password" />
+                    <InputLabel htmlFor="password_confirmation" value="پاسورډ تاییدي " />
 
                     <TextInput
                         id="password_confirmation"
@@ -104,11 +122,11 @@ export default function Register() {
                         href={route('login')}
                         className="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                     >
-                        Already registered?
+                        مخکیني اکاونټ داخلیدل
                     </Link>
 
                     <PrimaryButton className="ms-4" disabled={processing}>
-                        Register
+                        ثبت
                     </PrimaryButton>
                 </div>
             </form>
